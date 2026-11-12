@@ -11,6 +11,7 @@ Pros:
 - This allows the model to capture broader context, since the model is a coder it can leverage its training terminology to enhance the query
 - Good for code-heavy queries (files/functions)
 - Using this retrival prompt engineering technque would enbale the model to search a greater breadth since the model will rely on function names and conventions to find more context across texts from different authors (who might not describe things the same way but will liely use similar libraries or functions
+
 Cons:
 - The model may retrieve contextually irrelevant information because using the same libraries and functions does not necessarily mean that the author is describng the same concept:
 - Additionally, there is a lot of synonymous terminology in CS, for example "tree traversal" vs "graph traversal" - withou sematic grounding the model will conflate them
@@ -22,6 +23,7 @@ eg. "Write a hypothetical paragraph answering {query}, use this to find relevant
 Pros:
 - This enables the model to use the depth of its own training data to frame the strucured of how it will search the docs, allowing the model to capture details that it could have missed
 - Best for conceptual queries
+
 Cons:
 - It's most effective when the model's training data closely matches the documents' domain and style, in this case there is some tangible variance of domains and source types (Python/C/C++ docs with Wikipedia and CS theory)
 - HyDE is better for narrower domain scope
@@ -46,6 +48,7 @@ eg. "Extract the most relevant passages from retrieved documents {documents}"
 Pros:
 - Minimizes likelihood that the model will hallucinate as it generates the answers, since the answer will be extract(s) directly from the source
 - Very clear where the model got its information
+
 Cons:
 - Does not leverage the generative (summarization/explanation) capabilities of the model
 - Extrated passages may not be sufficient in stand-alone context for them to be useful for the user
